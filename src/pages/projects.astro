@@ -7,7 +7,9 @@ import Layout from "../layouts/Layout.astro";
   description="Galería de proyectos de diseño y desarrollo web"
 >
   <section class="py-24 sm:py-32">
-    <div class="flex flex-col items-center gap-6 mb-12 text-center">
+    <div
+      class="flex flex-col items-center gap-6 mb-12 text-center animate-enter delay-200"
+    >
       <h1
         class="text-5xl font-black leading-tight tracking-tighter sm:text-6xl text-gray-900 dark:text-white"
       >
@@ -21,7 +23,7 @@ import Layout from "../layouts/Layout.astro";
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 animate-enter delay-300">
       <!-- Project 1 -->
       <div
         class="group relative overflow-hidden rounded-xl shadow-md transition-all duration-300 hover:shadow-2xl h-80"

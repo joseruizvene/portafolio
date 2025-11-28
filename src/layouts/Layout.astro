@@ -36,18 +36,38 @@ const {
 		<meta property="twitter:card" content="summary_large_image" />
 		<meta property="twitter:title" content={title} />
 		<meta property="twitter:description" content={description} />
+
+		<!-- Theme Script to prevent FOUC -->
+		<script is:inline>
+			const theme = (() => {
+				if (
+					typeof localStorage !== "undefined" &&
+					localStorage.getItem("theme")
+				) {
+					return localStorage.getItem("theme");
+				}
+				if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+					return "dark";
+				}
+				return "light";
+			})();
+
+			if (theme === "dark") {
+				document.documentElement.classList.add("dark");
+			} else {
+				document.documentElement.classList.remove("dark");
+			}
+		</script>
 	</head>
 	<body class="font-display">
-		<div
-			class="relative flex min-h-screen w-full flex-col bg-background-light text-gray-800 dark:bg-background-dark dark:text-gray-200 overflow-x-hidden"
-		>
+		<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
 			<div class="layout-container flex h-full grow flex-col">
 				<div class="flex flex-1 justify-center">
 					<div
 						class="layout-content-container flex flex-col max-w-5xl flex-1 px-4 sm:px-6 lg:px-8"
 					>
 						<Header />
-						<main class="flex-grow">
+						<main class="flex-grow animate-enter delay-100">
 							<slot />
 						</main>
 						<Footer />
