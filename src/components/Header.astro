@@ -1,14 +1,27 @@
 ---
 import ThemeToggle from "./ThemeToggle";
-
-const navItems = [
-  { name: "Inicio", href: "/" },
-  { name: "Proyectos", href: "/projects" },
-  { name: "Sobre mí", href: "/#about" },
-  { name: "Contacto", href: "/#contact" },
-];
+import LanguageToggle from "./LanguageToggle";
 
 const currentPath = Astro.url.pathname;
+const isEnglish = currentPath.startsWith("/en");
+
+const navItems = isEnglish
+  ? [
+      { name: "Home", href: "/en" },
+      { name: "Projects", href: "/en/projects" },
+      { name: "About", href: "/en#about" },
+      { name: "Contact", href: "/en#contact" },
+    ]
+  : [
+      { name: "Inicio", href: "/" },
+      { name: "Proyectos", href: "/projects" },
+      { name: "Sobre mí", href: "/#about" },
+      { name: "Contacto", href: "/#contact" },
+    ];
+
+const headerTitle = isEnglish
+  ? "Designer & Developer"
+  : "Diseñador & Desarrollador";
 ---
 
 <header
@@ -25,7 +38,7 @@ const currentPath = Astro.url.pathname;
       </svg>
     </div>
     <h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">
-      Diseñador & Desarrollador
+      {headerTitle}
     </h2>
   </div>
   <nav class="flex items-center gap-4 sm:gap-8">
@@ -46,6 +59,7 @@ const currentPath = Astro.url.pathname;
         ))
       }
     </div>
+    <LanguageToggle client:load />
     <ThemeToggle client:load />
   </nav>
 </header>

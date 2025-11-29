@@ -75,5 +75,30 @@ const {
 				</div>
 			</div>
 		</div>
+		<script>
+			const observerOptions = {
+				root: null,
+				rootMargin: "0px",
+				threshold: 0.1,
+			};
+
+			const observer = new IntersectionObserver((entries) => {
+				entries.forEach((entry) => {
+					if (entry.isIntersecting) {
+						entry.target.classList.add("reveal-visible");
+						observer.unobserve(entry.target); // Only animate once
+					}
+				});
+			}, observerOptions);
+
+			document.addEventListener("astro:page-load", () => {
+				const hiddenElements = document.querySelectorAll(".reveal-on-scroll");
+				hiddenElements.forEach((el) => observer.observe(el));
+			});
+
+			// Initial check for non-SPA navigation or first load
+			const hiddenElements = document.querySelectorAll(".reveal-on-scroll");
+			hiddenElements.forEach((el) => observer.observe(el));
+		</script>
 	</body>
 </html>
